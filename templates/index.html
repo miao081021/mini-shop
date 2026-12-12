@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h1>商品列表</h1>
+{% for p in products %}
+<h3>{{p.name}},{{p.price}}</h3>
+<img src="{{p.image}}" width="200">
+<a href="/product/{{p.id}}">查看详情</a>
+{% endfor %}
+</body>
+</html>
