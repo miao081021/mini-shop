@@ -1,3 +1,5 @@
+from dataclasses import dataclass
+
 from flask import Flask, render_template,request,redirect,session
 from flask_sqlalchemy import SQLAlchemy
 from werkzeug.security import generate_password_hash,check_password_hash
@@ -13,11 +15,21 @@ class Product(db.Model):
     price = db.Column(db.Float)
     description = db.Column(db.String(500))
     image = db.Column(db.String(200))
+    stock = db.Column(db.Integer, default=10)
 
 class User(db.Model):
     id = db.Column(db.Integer,primary_key=True)
     username = db.Column(db.String(80),unique=True)
     password_hash = db.Column(db.String(200))
+
+class Order(db.Model):
+    id = db.Column(db.Integer,primary_key=True)
+    user_id = db.Column(db.Integer)
+    product_id = db.Column(db.Integer)
+    quantity = db.Column(db.Integer)
+
+
+
 
 with app.app_context():
  db.create_all()
@@ -61,6 +73,29 @@ def login():
 def logout():
     session.clear()
     return redirect("/")
+
+@app.route("/order/<int:product_id>",methods=["POST"])
+def order(product_id):
+    user_id = session.get("user_id")
+    if user_id is None:
+        return"请登陆后进行操作!"
+    product = Product.query.get(product_id)
+    if product is None:
+        return"没有相关商品的搜索结果哦~"
+    quantity = int(request.form.get("quantity"))
+    if quantity > product.stock:
+        return"库存不足"
+    try:
+        product.stock -= quantity
+        order = Order(user_id=user_id,product_id=product_id,quantity=quantity)
+        db.session.add(order)
+        db.session.commit()
+    except:
+        db.session.rollback()
+        return"下单失败,请重试"
+    return"下单成功"
+
+
 
 
 if __name__ == "__main__":

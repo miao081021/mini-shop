@@ -10,5 +10,9 @@
 <p>描述:{{product.description}}</p>
 <img src="{{product.image}}" width="300">
 <a href="/">返回列表</a>
+<form action="/order/{{product.id}}" method="post">
+    <input name="quantity" type="number" value="1">
+    <button type="submit">下单</button>
+</form>
 </body>
 </html>
