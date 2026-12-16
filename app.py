@@ -57,6 +57,10 @@ def register():
         db.session.commit()
         return redirect("/login")
 
+@app.route("/register")
+def register_page():
+    return render_template("register.html")
+
 @app.route("/login",methods=["POST"])
 def login():
     username = request.form.get("username")
@@ -68,6 +72,10 @@ def login():
         session["user_id"]=user.id
         return redirect("/")
     return"密码错误"
+
+@app.route("/login")
+def login_page():
+    return render_template("login.html")
 
 @app.route("/logout")
 def logout():
