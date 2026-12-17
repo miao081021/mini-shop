@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}mini-shop{% endblock %}</title>
+    <style>
+        body{
+            font-family:sans-serif;
+            max-width:800px;
+            margin:0 auto;
+            padding:20px;
+        }
+        nav{
+            background:#333;
+            padding:12px 20px;
+            border-radius:6px;
+        }
+        nav a{
+            color:white;
+            margin-right: 20px;
+            text-decoration:none;
+        }
+        .card{
+            border:1px solid #ddd;
+            padding:16px;
+            margin:12px 0 ;
+            border-radius:6px;
+        }
+        button{
+            background:#1677ff;
+            color:white;
+            border:0;
+            padding:8px 20px;
+            border-radius:4px;
+            cursor:pointer;
+        }
+    </style>
+</head>
+<body>
+<nav>
+    <a href="/">首页</a>
+    {% if session.get("user_id") %}
+        <span style="color:#fff">你好,用户{{ session.get("user_id")}}</span>
+        <a href="/logout">退出</a>
+    {% else %}
+        <a href="/login">登录</a>
+        <a href="/register">注册</a>
+    {% endif %}
+</nav>
+{% block content %}{% endblock %}
+</body>
+</html>
