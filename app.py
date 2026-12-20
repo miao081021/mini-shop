@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 
-from flask import Flask, render_template,request,redirect,session
+from flask import Flask, render_template,request,redirect,session,flash
 from flask_sqlalchemy import SQLAlchemy
 from werkzeug.security import generate_password_hash,check_password_hash
 
@@ -50,11 +50,13 @@ def register():
         username = request.form.get("username")
         password = request.form.get("password")
         if User.query.filter_by(username=username).first():
-            return "用户名已存在"
+            flash("用户名已存在")
+            return redirect("/register")
         hash = generate_password_hash(password)
         u = User(username=username,password_hash=hash)
         db.session.add(u)
         db.session.commit()
+        flash("注册成功,请登录")
         return redirect("/login")
 
 @app.route("/register")
@@ -67,7 +69,8 @@ def login():
     password = request.form.get("password")
     user = User.query.filter_by(username=username).first()
     if user is None:
-        return "您输入的用户名不存在"
+        flash("您输入的用户名不存在")
+        return redirect("/login")
     if check_password_hash(user.password_hash,password):
         session["user_id"]=user.id
         return redirect("/")
