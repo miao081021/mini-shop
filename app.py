@@ -73,6 +73,7 @@ def login():
         return redirect("/login")
     if check_password_hash(user.password_hash,password):
         session["user_id"]=user.id
+        session["username"]=user.username
         return redirect("/")
     return"密码错误"
 
